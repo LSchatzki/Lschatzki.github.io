@@ -1,0 +1,114 @@
+<!doctype html><html class="home-page" lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Louis Schatzki — Quantum information</title>
+<link rel="stylesheet" href="transitions.css">
+<link rel=preload href="wall/fonts/lora.ttf" as=font type="font/ttf" crossorigin>
+<link rel="prefetch" href="wall/" as="document">
+<link rel="prefetch" href="notes/" as="document">
+<style>
+@font-face{font-family:Lora;src:url(wall/fonts/lora.ttf) format('truetype');font-display:swap}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Lora,serif}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}button{border:0;background:none;padding:0}button:hover,a:hover{opacity:.75}header,nav,.tools,.links,.brand,footer{display:flex;align-items:center;gap:clamp(15px,2.6vw,48px)}header,main,footer{width:88%;max-width:1560px;margin:auto}header,footer{justify-content:space-between;height:94px;font:15px Lora,serif}.brand{font:bold 23px Lora,serif;letter-spacing:-1px;gap:10px}.brand svg{color:var(--a)}.pill,.primary,.tools button{border:1px solid;border-radius:40px;padding:10px 21px}.primary{background:var(--a);color:var(--bg);border-color:var(--a);padding:14px 25px;font:bold 15px Lora,serif}.hero{min-height:max(630px,calc(100svh - 130px));display:grid;grid-template-columns:45% 55%;align-items:center;padding:36px 0 80px}.copy{position:relative;z-index:1;pointer-events:none}.copy *{pointer-events:auto}.tag,.tools,small{font:13px/1.5 Lora,serif;letter-spacing:.065em;color:var(--a)}.tag{text-transform:uppercase;display:flex;align-items:center;gap:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(74px,8.45vw,150px);line-height:1.02;font-weight:400;letter-spacing:-.055em;margin:28px 0 30px -.05em}p{color:var(--mut);max-width:42ch;font-size:clamp(18px,1.45vw,24px)}.links{flex-wrap:wrap;margin-top:36px;font:15px Lora,serif}.text{border-bottom:1px solid;padding:5px 0}figure{margin:0;position:relative}canvas{width:100%;display:block;aspect-ratio:1.22;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.physics canvas{width:116%;margin-left:-8%;aspect-ratio:1.29;mix-blend-mode:multiply}.tools{justify-content:center;gap:16px;letter-spacing:0;color:var(--mut)}.tools button{padding:7px 14px;color:var(--fg);border-color:#89879c88;font:14px Lora,serif}.tools b{font:italic 21px Lora,serif;color:var(--a)}section{padding:64px 0}h2{font-weight:400;font-size:clamp(40px,5vw,84px);letter-spacing:-.055em;margin-bottom:32px}details{padding:24px 0}summary{cursor:pointer;list-style:none;font-size:clamp(21px,2.3vw,38px);letter-spacing:-.025em}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;color:var(--a)}details[open] summary:after{content:'−'}details p,section p{max-width:60ch;margin:18px 0}
+@media(max-width:850px){header,main,footer{width:90%}header{height:74px;font-size:14px}.brand{font-size:18px}.brand svg{width:32px}.pill{padding:7px 12px}.hero{grid-template-columns:1fr;padding:48px 0 60px;gap:24px}.copy p{max-width:37ch}h1{font-size:clamp(58px,13vw,104px);margin-block:22px}.links{margin-top:24px}figure{width:min(100%,590px);margin:auto}.physics canvas{width:110%;margin-left:-5%}.tools{gap:10px;font-size:12px}.tools button{padding:7px 11px}.tag{font-size:12px}section{padding:35px 0}}
+@media(max-width:540px){.brand span{display:none}nav{gap:14px}.tools{flex-wrap:wrap}.primary{padding:13px 18px}.physics .hero{gap:0}.physics figure{margin-top:-5px}.physics canvas{aspect-ratio:1.18}}
+@media(max-width:540px){nav{gap:10px;font-size:13px}.pill{padding:6px}.brand svg{width:26px}header{width:96%}}
+body.physics{
+ background-image:linear-gradient(var(--major) 1px,transparent 1px),linear-gradient(90deg,var(--major) 1px,transparent 1px),linear-gradient(rgb(139 91 43 / .11) 1px,transparent 1px),linear-gradient(90deg,var(--minor) 1px,transparent 1px);
+ background-size:80px 80px,80px 80px,16px 16px,16px 16px;
+ background-position:var(--grid-x, 6vw) var(--grid-y, 0px);
+}
+
+@media(max-width:365px){header{height:auto;flex-direction:column;gap:5px;padding:8px 0 16px}nav{flex-wrap:wrap;justify-content:center}}
+body{container-type:inline-size}
+header{position:sticky;top:0;z-index:10}
+header.scrolled:before{content:"";position:absolute;z-index:-1;inset:0 calc((100% - 100cqw)/2) -12px;background:linear-gradient(#f8eedcee,#f8eedca6);backdrop-filter:blur(14px);mask-image:linear-gradient(black 65%,transparent);pointer-events:none}
+section{scroll-margin-top:72px}
+.socials{display:flex;align-items:center;gap:14px}
+.socials a{display:grid;place-items:center;width:30px;height:40px}
+.socials svg{width:21px;height:21px;fill:currentColor}
+@media(max-width:650px){
+ header{width:95%;gap:6px}
+ nav{gap:10px;font-size:13px}
+ .brand span{display:none}
+ .socials{gap:4px}
+ .socials a{width:25px}
+ .socials svg{width:18px;height:18px}
+ .pill{padding:7px}
+}
+@media(max-width:490px){
+ header{height:auto;padding:10px 0;flex-direction:column}
+ .brand span{display:inline}
+ nav{justify-content:center;flex-wrap:wrap;gap:3px 10px}
+ section{scroll-margin-top:105px}
+}
+.first-name{display:flex;align-items:center;gap:.27em;line-height:1.08}.portrait{width:1.14em;height:1.14em;object-fit:cover;border-radius:50%;outline:1px solid #994d288f;outline-offset:3px}
+
+body.physics{
+ --bg:#f8eedc;--fg:#302219;--mut:#594535;--a:#91401f;
+ --major:rgb(139 91 43 / .12);--minor:rgb(139 91 43 / .057);color-scheme:light
+}
+
+.physics :is(.tools button,.pill){background:#fffaee99;border-color:#947459}
+@media(max-width:940px){nav{gap:1.6vw}header{gap:10px}}
+@media(max-width:730px){header{width:96%}.brand span{display:none}nav{gap:9px;font-size:13px}.pill{padding:7px}}
+@media(max-width:540px){
+ header{height:auto;flex-direction:column;padding:10px 0;gap:7px}
+ .brand span{display:inline}
+ .brand{align-self:flex-start;margin-left:2%}.socials{position:absolute;right:2%;top:7px}
+ nav{justify-content:center;flex-wrap:wrap;gap:3px clamp(6px,3vw,16px)}
+ section{scroll-margin-top:108px}
+}
+@media(max-width:350px){nav{font-size:12px;gap:6px}}
+#intro a{color:var(--a);text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:1px}
+/* The graph paper has 16px squares. */
+.copy p+p{margin-top:16px}
+.surname{display:block}
+.first-name,.surname{line-height:round(up,1.15em,16px)}
+main p{line-height:32px}
+summary{line-height:48px}
+h2{line-height:round(up,1.25em,16px)}
+@media(max-width:850px){summary{line-height:32px}}
+@media(min-width:1460px){summary{line-height:64px}}
+.baseline{display:inline-block;vertical-align:baseline;width:0;height:0}
+.grid-text{position:relative;top:var(--snap,0px)}
+.copy .contact{max-width:100%;text-wrap:balance}
+footer{justify-content:flex-end}
+</style>
+<body class="physics">
+<header><button class=brand onclick="scrollTo(0,0)" aria-label="Back to top"><svg width="42" height="42" viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse rx="20" ry="8" transform="rotate(-45)"/><ellipse rx="20" ry="8" transform="rotate(15)"/><ellipse rx="20" ry="8" transform="rotate(75)"/><circle r="2" fill="currentColor"/></svg><span>LS</span></button><nav><a href="wall/">Papers</a><a href="notes/">Notes</a><button onclick="go('research')">Research</button><a class=pill href="https://scholar.google.com/citations?user=48KNNksAAAAJ&hl=en" target=_blank>Google Scholar</a><span class="socials">
+<a href="https://x.com/louis_schatzki" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6.2l5.1 7.1L19.5 2H22l-7.57 8.7L22.6 22h-6.2l-5.55-7.68L4.15 22H1.6l8.1-9.28L2 2zm3.42 1.8L17.3 20.2h1.9L7.33 3.8z" fill-rule="evenodd"/></svg></a>
+<a href="https://github.com/LSchatzki" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2.2c-3.27.72-3.96-1.4-3.96-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.09-.72.09-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.35-1.3-5.35-5.8 0-1.28.46-2.33 1.2-3.15-.12-.3-.52-1.5.11-3.1 0 0 .98-.32 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.63 1.6.23 2.8.11 3.1.75.82 1.2 1.87 1.2 3.15 0 4.51-2.74 5.5-5.35 5.8.42.36.8 1.08.8 2.17v3.23c0 .31.22.66.82.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+</span>
+</nav></header>
+<main><div class=hero><div class=copy><h1><span class="first-name"><span>Louis</span><img class="portrait" src="louis.jpg" width="120" height="120" alt="" fetchpriority="high"></span> <span class="surname">Schatzki</span></h1>
+
+<!-- INTRODUCTION: edit the text below. Keep the links inside the paragraph. -->
+<p id=intro>
+I'm a research scientist at IBM working on quantum algorithms and learning theory. Beforehand, I was a postdoc at the Freie Universität Berlin under <a href="https://www.physik.fu-berlin.de/en/einrichtungen/ag/ag-eisert/team/professors/eisert/index.html" target="_blank" rel="noopener noreferrer">Jens Eisert</a> and, before that, I did my PhD at the University of Illinois Urbana-Champaign advised by <a href="https://quantum-entangled.ece.illinois.edu/" target="_blank" rel="noopener noreferrer">Eric Chitambar</a>.
+</p>
+
+<!-- INTERESTS AND CONTACT -->
+<p>My interests include quantum algorithms, representation theory, and machine learning.</p>
+<p class="contact">Contact me: l (dot) Schatzki (at) ibm (dot) com</p>
+<div class=links><button class=primary onclick="go('research')">Explore research</button></div></div><figure><canvas aria-label="Rotatable real spherical harmonic"></canvas><div class=tools></div></figure></div>
+
+<!-- SELECTED RESEARCH -->
+<section id=research><h2>Selected research</h2>
+
+<details>
+  <summary>Learning stabilizer states</summary>
+  <p>What can we learn if we measure each copy of a quantum state separately? I study how the choice of measurement affects the number of copies and the computation needed to identify a state.</p><a class=text href="https://arxiv.org/abs/2610.02031" target=_blank>Read on arXiv</a>
+</details>
+
+<details>
+  <summary>Testing with limited quantum memory</summary>
+  <p>Suppose we only want to decide whether a state is a stabilizer state. How much do we gain by keeping a few qubits between measurements? My work studies the tradeoff between memory and sample complexity.</p><a class=text href="https://arxiv.org/abs/2607.02444" target=_blank>Read on arXiv</a>
+</details>
+
+<details>
+  <summary>Quantum basis transformations</summary>
+  <p>A quantum rotor can be described by its orientation or by its angular momentum. I’m interested in how efficiently a quantum computer can switch between these descriptions.</p><button class=text onclick="scrollTo(0,0)">View the spherical harmonic</button>
+</details>
+</section></main>
+<footer><button onclick="scrollTo(0,0)">Back to top</button></footer>
+<script src="app.js"></script></html>

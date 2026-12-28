@@ -1,0 +1,37 @@
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition { pointer-events: none; }
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root), ::view-transition-new(root) {
+    height:100%; object-fit:none; object-position:top left;
+  }
+  /* The destination document determines which snapshot moves. */
+  html.sheet-page::view-transition-new(root) {
+    animation: lift-sheet 320ms cubic-bezier(.22,.75,.24,1) both;
+    box-shadow: 0 -10px 32px #25160730;
+  }
+  html.home-page::view-transition-old(root) {
+    z-index: 1;
+    animation: lift-sheet 270ms cubic-bezier(.22,.75,.24,1) reverse both;
+    box-shadow: 0 -10px 32px #25160730;
+  }
+
+  /* Older browsers animate the incoming page without a homepage snapshot. */
+  html.slide-in { background: #f8eedc; }
+  html.slide-in body { animation: lift-sheet 320ms cubic-bezier(.22,.75,.24,1) backwards; min-height:100vh; }
+  @keyframes lift-sheet {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(0); }
+  }
+}
+
+a.home{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;font:19px/1.4 Arial,sans-serif;color:#080503;text-decoration:none}
+a.home svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+a.home:hover,a.home:focus-visible{text-decoration:underline;text-underline-offset:4px}
