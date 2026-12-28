@@ -1,0 +1,120 @@
+<!doctype html><html class="sheet-page" lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="cork.webp"><title>Paper wall — Louis Schatzki</title>
+<link rel="stylesheet" href="../transitions.css">
+<script>
+if (!('onpagereveal' in window) && document.referrer &&
+    new URL(document.referrer).pathname === new URL('../',location.href).pathname &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  document.documentElement.classList.add('slide-in');
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191d;color:white;font:16px/1.45 Arial,sans-serif}
+
+body{background:linear-gradient(#ffe3b485,#ffe3b485),url(cork.webp) repeat;background-size:650px auto;isolation:isolate}
+.studio{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 98% 0%,#ffdf965e,#ffbc5424 34%,transparent 72%),linear-gradient(45deg,#48210739,transparent 85%);box-shadow:inset 0 0 72px #240d0036}
+header>div:first-child{color:black}
+body .views{background:#2a1c16e8}
+main{width:min(89%,1450px);margin:auto;padding:35px 0 110px}
+header,.options,.views,.row,.actions,a{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between}header{margin-bottom:76px;flex-wrap:wrap}h1{font:normal clamp(50px,5.6vw,94px)/1 Georgia;letter-spacing:-.055em;margin:20px 0 0}a,button{font:inherit;cursor:pointer;text-decoration:none;color:inherit}a{font-size:15px;width:fit-content}button{padding:0;border:none;background:none}.options{flex-wrap:wrap;align-self:flex-end;gap:9px}.views{border-radius:32px;background:#212327c9;padding:4px;box-shadow:0 1px 1px #fff3,inset 0 1px 2px #0002;gap:0}.views button{display:flex;align-items:center;gap:9px;padding:10px 17px;font-size:14px;border-radius:24px}.views [aria-pressed=true]{color:#1b1d1f;background:#f6f5ee}svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}button:hover,a:hover{filter:brightness(1.15);text-decoration:underline}
+#board{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(40px,4vw,68px) 2.6vw;perspective:2200px}
+.sheet{position:relative;transform:rotate(var(--r)) translateY(var(--y));aspect-ratio: .768;transition:transform .36s,box-shadow .36s;box-shadow:-1px 2px 2px #0006,-4px 6px 5px #0004,-10px 14px 13px #08080955;transform-origin:50% 2.8%;background:#fffaf0}
+.sheet img{width:100%;height:100%;display:block;mix-blend-mode:multiply}.sheet:after{content:'';position:absolute;inset:0;background:linear-gradient(55deg,#0001,transparent 30%,#ffdfa41a 68%,#ffedbb38),linear-gradient(45deg,rgba(61,32,9,var(--shade)),#fff0);box-shadow:inset 0 -2px 2px #0001}
+
+
+
+
+.tack{position:absolute;z-index:3;top:3%;left:50%;width:clamp(19px,11%,30px);aspect-ratio:9/11;transform:translate(-50%,-65%) rotate(var(--lean));background:url(pushpin.svg) center/contain no-repeat;filter:drop-shadow(-1px 2px 1px #39201275)}
+.tack:before{content:"";position:absolute;z-index:-1;inset:33% 7% 3%;border-radius:50%;box-shadow:-4px 5px 4px #36170735}
+.card{display:flex;align-items:flex-start;justify-content:center;flex:1;width:100%;text-align:center;font:clamp(16px,1.3vw,21px)/1.23 Lora,serif;color:#000;text-wrap:balance;overflow-wrap:anywhere;-webkit-text-stroke:.32px currentColor}
+#board:not(.list){row-gap:clamp(58px,6vw,102px)}
+.mount{position:relative}
+.mount:is(:hover,:focus-visible){z-index:6}
+.mount:is(:hover,:focus-visible) .sheet{transform:scale(1.19);box-shadow:-5px 12px 20px #25180685}
+
+.mount:is(:hover,:focus-visible) .sheet:after{opacity:0}
+.mount .sheet{transform-origin:center 95%;pointer-events:none}
+.group{grid-column:1/-1;margin:0 0 -12px;font:normal clamp(30px,3vw,48px) Georgia;color:black;display:flex;align-items:center;gap:24px}
+.group:after{content:'';flex:1;height:1px;background:var(--rule,#fffc)}
+.list .group{color:inherit;padding-top:24px;margin:0}
+@media(max-width:680px){.card{font-size:clamp(14px,3.8vw,17px);padding:0}.mount:is(:hover,:focus-visible) .sheet{transform:scale(1.15)}.views button{padding:9px 12px}}
+@media(max-width:355px){main #board:not(.list){grid-template-columns:1fr}.card{font-size:17px}}
+#board{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:3vw}
+.mount{display:flex;flex-direction:column;text-align:left;gap:23px;perspective:1100px;min-width:0}
+.mount:hover{filter:none;text-decoration:none}
+.sheet{display:block;width:100%}
+.sheet img{position:absolute;inset:0}
+@media(max-width:800px) and (min-width:681px){main #board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#board.list{display:block;--rule:rgb(8 5 3 / 23%);background:rgb(23 25 29 / 5%);color:#080503;text-shadow:0 1px 2px #fff6;padding:0 4%}.row{width:100%;text-align:left;padding:16px 0;text-shadow:inherit;border-bottom:1px solid var(--rule)}.row img{width:46px}.row span{flex:1;font:21px Lora,serif}.row time{font:14px monospace}
+dialog{background:#202123;color:white;border:1px solid #fff2;padding:24px;width:min(1050px,94vw);max-height:95dvh}dialog::backdrop{background:#101217cd;backdrop-filter:blur(9px)}dialog[open]{display:flex;align-items:center;gap:4%;animation:lift .32s ease-out}@keyframes lift{from{opacity:0;transform:translateY(30px) scale(.9)}}dialog img{width:56%;max-height:85vh;object-fit:contain}h2{font:normal clamp(25px,2.6vw,43px)/1.13 Georgia;letter-spacing:-.03em;margin:18px 0 32px}.actions{margin-top:48px;flex-wrap:wrap}.actions button,dialog a{border:1px solid #fff6;padding:9px 18px;border-radius:40px;font-size:14px}dialog a{background:white;color:black}small{font:14px monospace;color:#ccc}#close{position:absolute;right:14px;top:8px;font-size:28px}
+@media(max-width:1050px){#board{grid-template-columns:repeat(4,1fr);column-gap:4vw}}
+@media(max-width:680px){main{padding-top:24px}header{margin-bottom:68px}#board{grid-template-columns:repeat(2,1fr);column-gap:6vw}.options{margin-top:10px}dialog[open]{display:block;padding:38px 16px 18px}dialog img{width:100%;max-height:52vh;margin-bottom:12px}.actions{margin-top:18px}h2{margin:10px 0 18px}.row span{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@font-face{font-family:Lora;src:url(fonts/lora.ttf);font-display:swap}
+dialog h2{font-family:Lora,serif}
+@media(max-width:1190px){header{align-items:start;flex-direction:column}.options{align-self:start}}
+</style>
+<div class=studio></div><main><header><div><a class="home" href="../"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg>Home</a><h1>Paper wall</h1></div><div class=options>
+<div class=views role=group aria-label="Paper order"><button id=chronological aria-pressed=true>Chronological</button><button id=topic aria-pressed=false>By topic</button></div><div class=views><button id=wall aria-pressed=true><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Wall</button><button id=list aria-pressed=false><svg viewBox="0 0 20 20"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button></div>
+</div></header><div id=board></div></main>
+<dialog><button id=close aria-label="Close">×</button><img alt="Paper first page"><div><small></small><h2></h2><a target=_blank>Read PDF</a><div class=actions><button id=prev>Previous</button><button id=next>Next</button></div></div></dialog>
+<script>
+const papers=[
+  ["2612.37693", "Graph Isomorphism in Parameterized Quantum Polynomial Time"],
+  ["2612.29388", "Efficient Quantum Spherical Harmonic Transform"],
+  ["2610.02031", "Adaptivity is all you need: Optimal stabilizer learning using just single-copy measurements"],
+  ["2607.02444", "Optimal Stabilizer Testing and Learning with Limited Quantum Memory"],
+  ["2510.07820", "Product testing with single-copy measurements"],
+  ["2501.12579", "Classical and quantum algorithms for characters of the symmetric group"],
+  ["2410.17213", "Random Real Valued and Complex Valued States Cannot be Efficiently Distinguished"],
+  ["2410.12684", "Distributed inner product estimation with limited quantum communication"],
+  ["2306.03161", "On the Role of Entanglement and Statistics in Learning"],
+  ["2210.09974", "Theoretical Guarantees for Permutation-Equivariant Quantum Neural Networks"],
+  ["2210.08566", "Theory for Equivariant Quantum Neural Networks"],
+  ["2210.07980", "Representation Theory for Geometric Quantum Machine Learning"],
+  ["2209.07607", "A Hierarchy of Multipartite Correlations Based on Concentratable Entanglement"],
+  ["2209.06320", "Tensor Rank and Other Multipartite Entanglement Measures of Graph States"],
+  ["2109.03400", "Entangled Datasets for Quantum Machine Learning"],
+  ["1912.01125", "Simulation of a Hydrogen Atom in Laser Field Using the Time-Dependent Variational Principle"]
+];
+const $=s=>document.querySelector(s),modal=$('dialog');let index=0;
+function show(i){index=(i+ordered.length)%ordered.length;let [id,title]=ordered[index];$('dialog img').src=id+'.jpg';$('small').textContent='arXiv · '+id;$('dialog h2').textContent=title;$('dialog a').href='https://arxiv.org/pdf/'+id;if(!modal.open)modal.showModal()}
+
+const params=new URLSearchParams(location.search);
+function updateURL(){
+const url=new URL(location.href);
+url.searchParams.delete('transparency');
+if(list)url.searchParams.set('view','list');
+else url.searchParams.delete('view');
+history.replaceState(null,'',url);
+}
+const topics=['Algorithms','Learning theory','Miscellaneous'];
+const algorithms=new Set(['2612.37693','2612.29388','2501.12579','2210.09974','2210.08566','2210.07980','2109.03400']);
+const misc=new Set(['2209.07607','2209.06320','1912.01125']);
+const category=id=>algorithms.has(id)?0:misc.has(id)?2:1;
+let ordered=[],list=params.get('view')==='list',topic=location.hash==='#topics';
+function render(){
+const board=$('#board');
+for(const [id,on] of Object.entries({wall:!list,list,chronological:!topic,topic}))$('#'+id).ariaPressed=on;
+board.className=list?'list':'';
+board.replaceChildren();
+ordered=[...papers].sort(([a],[b])=>(topic && category(a)-category(b))||b.localeCompare(a));
+ordered.forEach(([id,title],i)=>{
+if(topic&&(!i||category(id)!==category(ordered[i-1][0]))){
+const h=document.createElement('h2');h.className='group';h.textContent=topics[category(id)];board.append(h)
+}
+const b=document.createElement('button');b.className=list?'row':'mount';
+b.setAttribute('aria-label',title);b.onclick=()=>show(i);
+b.style.cssText='--r:'+Math.sin(i*71+5)*1.65+'deg;--y:'+Math.cos(i*37)*4+'px;--shade:'+0.15+';--lean:'+Math.cos(i*11+3)*14+'deg';
+const img=new Image();img.alt='';img.decoding='async';if(i>=5)img.loading='lazy';img.src='thumbs/'+id+'.jpg';
+const text=document.createElement('span');text.textContent=title;
+if(list){const year=document.createElement('time');year.textContent='20'+id.slice(0,2);b.append(img,text,year)}
+else{const sheet=document.createElement('span'),pin=document.createElement('i');sheet.className='sheet';pin.className='tack';text.className='card';sheet.append(img,pin);b.append(sheet,text)}
+board.append(b)
+})}
+$('#wall').onclick=()=>{list=false;updateURL();render()};$('#list').onclick=()=>{list=true;updateURL();render()};
+function changeOrder(value){topic=value;history.replaceState(null,'',topic?'#topics':'#chronological');render()}
+$('#topic').onclick=()=>changeOrder(true);$('#chronological').onclick=()=>changeOrder(false);
+onhashchange=()=>{topic=location.hash==='#topics';render()};
+$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);$('#close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};modal.onkeydown=e=>{if(e.key=='ArrowLeft')show(index-1);if(e.key=='ArrowRight')show(index+1)};render()
+</script></html>
