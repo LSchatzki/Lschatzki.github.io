@@ -52,13 +52,23 @@ dialog{background:#202123;color:white;border:1px solid #fff2;padding:24px;width:
 
 @font-face{font-family:Lora;src:url(fonts/lora.ttf);font-display:swap}
 dialog h2{font-family:Lora,serif}
+.versions{display:flex;align-items:flex-start;flex-direction:column;gap:12px}
+.versions a{gap:9px;max-width:100%;line-height:1.4}
+.versions a::after{content:"↗";font-size:16px}
+.versions a[hidden]{display:none}
+#published{background:#f7d8ae;border-color:#f7d8ae}
+dialog .actions{margin-top:28px}
 @media(max-width:1190px){header{align-items:start;flex-direction:column}.options{align-self:start}}
 </style>
 <div class=studio></div><main><header><div><a class="home" href="../"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg>Home</a><h1>Paper wall</h1></div><div class=options>
 <div class=views role=group aria-label="Paper order"><button id=chronological aria-pressed=true>Chronological</button><button id=topic aria-pressed=false>By topic</button></div><div class=views><button id=wall aria-pressed=true><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Wall</button><button id=list aria-pressed=false><svg viewBox="0 0 20 20"><path d="M1 4h18M1 10h18M1 16h18"/></svg>List</button></div>
 </div></header><div id=board></div></main>
-<dialog><button id=close aria-label="Close">×</button><img alt="Paper first page"><div><small></small><h2></h2><a target=_blank>Read PDF</a><div class=actions><button id=prev>Previous</button><button id=next>Next</button></div></div></dialog>
+<dialog><button id=close aria-label="Close">×</button><img alt="Paper first page"><div><small></small><h2></h2><div class="versions">
+<a id="arxiv" target="_blank" rel="noopener noreferrer">arXiv PDF</a>
+<a id="published" hidden target="_blank" rel="noopener noreferrer"></a>
+</div><div class=actions><button id=prev>Previous</button><button id=next>Next</button></div></div></dialog>
 <script>
+// BEGIN PAPER DATA
 const papers=[
   ["2612.37693", "Graph Isomorphism in Parameterized Quantum Polynomial Time"],
   ["2612.29388", "Efficient Quantum Spherical Harmonic Transform"],
@@ -77,8 +87,63 @@ const papers=[
   ["2109.03400", "Entangled Datasets for Quantum Machine Learning"],
   ["1912.01125", "Simulation of a Hydrogen Atom in Laser Field Using the Time-Dependent Variational Principle"]
 ];
+// END PAPER DATA
+// BEGIN PUBLICATIONS
+const publications={
+  "2501.12579": [
+    "PRX Quantum",
+    "https://doi.org/10.1103/bq28-r2r7"
+  ],
+  "2410.12684": [
+    "STACS 2025",
+    "https://doi.org/10.4230/LIPIcs.STACS.2025.11"
+  ],
+  "2306.03161": [
+    "NeurIPS 2023",
+    "https://proceedings.neurips.cc/paper_files/paper/2023/hash/acb7ce5aab6e134300a2361dd90a501f-Abstract-Conference.html"
+  ],
+  "2210.09974": [
+    "npj Quantum Information",
+    "https://doi.org/10.1038/s41534-024-00804-1"
+  ],
+  "2210.08566": [
+    "PRX Quantum",
+    "https://doi.org/10.1103/PRXQuantum.5.020328"
+  ],
+  "2209.07607": [
+    "Physical Review Research",
+    "https://doi.org/10.1103/PhysRevResearch.6.023019"
+  ],
+  "2209.06320": [
+    "Physical Review A",
+    "https://doi.org/10.1103/PhysRevA.110.032409"
+  ],
+  "1912.01125": [
+    "Physical Review E",
+    "https://doi.org/10.1103/PhysRevE.101.023313"
+  ]
+};
+// END PUBLICATIONS
 const $=s=>document.querySelector(s),modal=$('dialog');let index=0;
-function show(i){index=(i+ordered.length)%ordered.length;let [id,title]=ordered[index];$('dialog img').src=id+'.jpg';$('small').textContent='arXiv · '+id;$('dialog h2').textContent=title;$('dialog a').href='https://arxiv.org/pdf/'+id;if(!modal.open)modal.showModal()}
+function show(i){
+  index=(i+ordered.length)%ordered.length;
+  const [id,title]=ordered[index];
+  $('dialog img').src=id+'.jpg';
+  $('small').textContent='arXiv · '+id;
+  $('dialog h2').textContent=title;
+  $('#arxiv').href='https://arxiv.org/pdf/'+id;
+  const record=publications[id.split('v')[0]];
+  const link=$('#published');
+  link.hidden=!record;
+  if(record){
+    link.href=record[1];
+    link.textContent=record[0] ? 'Published in '+record[0] : 'Published version';
+  }else{
+    link.removeAttribute('href');
+    link.textContent='';
+  }
+  if(!modal.open)modal.showModal();
+}
 
 const params=new URLSearchParams(location.search);
 function updateURL(){
@@ -89,8 +154,10 @@ else url.searchParams.delete('view');
 history.replaceState(null,'',url);
 }
 const topics=['Algorithms','Learning theory','Miscellaneous'];
+// BEGIN TOPIC DATA
 const algorithms=new Set(['2612.37693','2612.29388','2501.12579','2210.09974','2210.08566','2210.07980','2109.03400']);
 const misc=new Set(['2209.07607','2209.06320','1912.01125']);
+// END TOPIC DATA
 const category=id=>algorithms.has(id)?0:misc.has(id)?2:1;
 let ordered=[],list=params.get('view')==='list',topic=location.hash==='#topics';
 function render(){
