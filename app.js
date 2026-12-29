@@ -21,7 +21,7 @@ const ink=['#b24b1c','#14585b'];
 // Warm the page-specific assets on intent without competing with initial rendering.
 if (!navigator.connection?.saveData) {
   const assets={'wall/':['wall/cork.webp','wall/pushpin.svg'],'notes/':['notes/kalam.woff2']};
-  for (const link of document.querySelectorAll('nav a[href="wall/"], nav a[href="notes/"]')) {
+  for (const link of document.querySelectorAll('a[href="wall/"], nav a[href="notes/"]')) {
     let warmed=false;
     function warm(){
       if(warmed)return;
@@ -78,7 +78,7 @@ window.addEventListener('pageshow',updateHeader);
 // Align the bottom of the printed letters, excluding descenders, to the paper.
 const gridStep=16;
 const measure=document.createElement('canvas').getContext('2d');
-const markers=[...document.querySelectorAll('nav > a:first-child,.brand span,.first-name span,.surname,main p,h2,summary,details .text,footer button,.primary,.tools #next')].map(el=>{
+const markers=[...document.querySelectorAll('nav > a:first-child,.brand span,.first-name span,.surname,main p,h2,h3,article .text,footer button,.primary,.tools #next')].map(el=>{
  const mark=document.createElement('span');
  mark.className='baseline';
  mark.setAttribute('aria-hidden','true');
@@ -118,4 +118,3 @@ document.fonts.ready.then(alignGrid);
 new ResizeObserver(alignGrid).observe($('main'));
 window.addEventListener('resize',alignGrid);
 new ResizeObserver(alignGrid).observe(tools);
-document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',alignGrid));

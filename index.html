@@ -8,7 +8,7 @@
 
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Lora,serif}
 button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}button{border:0;background:none;padding:0}button:hover,a:hover{opacity:.75}header,nav,.tools,.links,.brand,footer{display:flex;align-items:center;gap:clamp(15px,2.6vw,48px)}header,main,footer{width:88%;max-width:1560px;margin:auto}header,footer{justify-content:space-between;height:94px;font:15px Lora,serif}.brand{font:bold 23px Lora,serif;letter-spacing:-1px;gap:10px}.brand svg{color:var(--a)}.pill,.primary,.tools button{border:1px solid;border-radius:40px;padding:10px 21px}.primary{background:var(--a);color:var(--bg);border-color:var(--a);padding:14px 25px;font:bold 15px Lora,serif}.hero{min-height:max(630px,calc(100svh - 130px));display:grid;grid-template-columns:45% 55%;align-items:center;padding:36px 0 80px}.copy{position:relative;z-index:1;pointer-events:none}.copy *{pointer-events:auto}.tag,.tools,small{font:13px/1.5 Lora,serif;letter-spacing:.065em;color:var(--a)}.tag{text-transform:uppercase;display:flex;align-items:center;gap:14px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(74px,8.45vw,150px);line-height:1.02;font-weight:400;letter-spacing:-.055em;margin:28px 0 30px -.05em}p{color:var(--mut);max-width:42ch;font-size:clamp(18px,1.45vw,24px)}.links{flex-wrap:wrap;margin-top:36px;font:15px Lora,serif}.text{border-bottom:1px solid;padding:5px 0}figure{margin:0;position:relative}canvas{width:100%;display:block;aspect-ratio:1.22;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.physics canvas{width:116%;margin-left:-8%;aspect-ratio:1.29;mix-blend-mode:multiply}.tools{justify-content:center;gap:16px;letter-spacing:0;color:var(--mut)}.tools button{padding:7px 14px;color:var(--fg);border-color:#89879c88;font:14px Lora,serif}.tools b{font:italic 21px Lora,serif;color:var(--a)}section{padding:64px 0}h2{font-weight:400;font-size:clamp(40px,5vw,84px);letter-spacing:-.055em;margin-bottom:32px}details{padding:24px 0}summary{cursor:pointer;list-style:none;font-size:clamp(21px,2.3vw,38px);letter-spacing:-.025em}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;color:var(--a)}details[open] summary:after{content:'−'}details p,section p{max-width:60ch;margin:18px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(74px,8.45vw,150px);line-height:1.02;font-weight:400;letter-spacing:-.055em;margin:28px 0 30px -.05em}p{color:var(--mut);max-width:42ch;font-size:clamp(18px,1.45vw,24px)}.links{flex-wrap:wrap;margin-top:36px;font:15px Lora,serif}.text{border-bottom:1px solid;padding:5px 0}figure{margin:0;position:relative}canvas{width:100%;display:block;aspect-ratio:1.22;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.physics canvas{width:116%;margin-left:-8%;aspect-ratio:1.29;mix-blend-mode:multiply}.tools{justify-content:center;gap:16px;letter-spacing:0;color:var(--mut)}.tools button{padding:7px 14px;color:var(--fg);border-color:#89879c88;font:14px Lora,serif}.tools b{font:italic 21px Lora,serif;color:var(--a)}section{padding:64px 0}h2{font-weight:400;font-size:clamp(40px,5vw,84px);letter-spacing:-.055em;margin-bottom:32px}article{padding:24px 0}h3{font-weight:400;font-size:clamp(21px,2.3vw,38px);letter-spacing:-.025em}section p{max-width:60ch;margin:18px 0}
 @media(max-width:850px){header,main,footer{width:90%}header{height:74px;font-size:14px}.brand{font-size:18px}.brand svg{width:32px}.pill{padding:7px 12px}.hero{grid-template-columns:1fr;padding:48px 0 60px;gap:24px}.copy p{max-width:37ch}h1{font-size:clamp(58px,13vw,104px);margin-block:22px}.links{margin-top:24px}figure{width:min(100%,590px);margin:auto}.physics canvas{width:110%;margin-left:-5%}.tools{gap:10px;font-size:12px}.tools button{padding:7px 11px}.tag{font-size:12px}section{padding:35px 0}}
 @media(max-width:540px){.brand span{display:none}nav{gap:14px}.tools{flex-wrap:wrap}.primary{padding:13px 18px}.physics .hero{gap:0}.physics figure{margin-top:-5px}.physics canvas{aspect-ratio:1.18}}
 @media(max-width:540px){nav{gap:10px;font-size:13px}.pill{padding:6px}.brand svg{width:26px}header{width:96%}}
@@ -59,16 +59,19 @@ body.physics{
  section{scroll-margin-top:108px}
 }
 @media(max-width:350px){nav{font-size:12px;gap:6px}}
-#intro a{color:var(--a);text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:1px}
+.overview{max-width:78ch;text-wrap:pretty}
+#research h3{text-wrap:balance}
+#research article p{margin:16px 0}
+#intro a,.overview a,#research article a{color:var(--a);text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:1px}
 /* The graph paper has 16px squares. */
 .copy p+p{margin-top:16px}
 .surname{display:block}
 .first-name,.surname{line-height:round(up,1.15em,16px)}
 main p{line-height:32px}
-summary{line-height:48px}
+h3{line-height:48px}
 h2{line-height:round(up,1.25em,16px)}
-@media(max-width:850px){summary{line-height:32px}}
-@media(min-width:1460px){summary{line-height:64px}}
+@media(max-width:850px){h3{line-height:32px}}
+@media(min-width:1460px){h3{line-height:64px}}
 .baseline{display:inline-block;vertical-align:baseline;width:0;height:0}
 .grid-text{position:relative;top:var(--snap,0px)}
 .copy .contact{max-width:100%;text-wrap:balance}
@@ -94,21 +97,18 @@ I'm a research scientist at IBM working on quantum algorithms and learning theor
 
 <!-- SELECTED RESEARCH -->
 <section id=research><h2>Selected research</h2>
+<p class="overview">Below is an overview of some of my work. All of my papers can be found <a href="wall/">here</a>.</p>
 
-<details>
-  <summary>Learning stabilizer states</summary>
-  <p>What can we learn if we measure each copy of a quantum state separately? I study how the choice of measurement affects the number of copies and the computation needed to identify a state.</p><a class=text href="https://arxiv.org/abs/2610.02031" target=_blank>Read on arXiv</a>
-</details>
-
-<details>
-  <summary>Testing with limited quantum memory</summary>
-  <p>Suppose we only want to decide whether a state is a stabilizer state. How much do we gain by keeping a few qubits between measurements? My work studies the tradeoff between memory and sample complexity.</p><a class=text href="https://arxiv.org/abs/2607.02444" target=_blank>Read on arXiv</a>
-</details>
-
-<details>
-  <summary>Quantum basis transformations</summary>
-  <p>A quantum rotor can be described by its orientation or by its angular momentum. I’m interested in how efficiently a quantum computer can switch between these descriptions.</p><button class=text onclick="scrollTo(0,0)">View the spherical harmonic</button>
-</details>
+<article>
+<h3>Quantum algorithms for/using representation theory</h3>
+<p>I am broadly interested in quantum algorithms for harmonic analysis and conversely how representation theory can be used to understand and probe quantum systems.</p>
+<p>For example, one of my recent works gives an exponentially faster (than classical) quantum algorithm for performing a spherical harmonic transform (<a href="https://arxiv.org/pdf/2612.29388" target="_blank" rel="noopener noreferrer">Harrow et&nbsp;al.&nbsp;’26</a>). I have also worked on classical and quantum algorithms for representation-theoretic quantities (<a href="https://arxiv.org/pdf/2501.12579" target="_blank" rel="noopener noreferrer">Bravyi et&nbsp;al. PRX Quantum&nbsp;’25</a>) and implemented these in a publicly available library–<a href="https://github.com/sbravyi/symmetric_group_characters" target="_blank" rel="noopener noreferrer">ChaMPS</a>.</p>
+<p>I also authored core work in Geometric Quantum Machine Learning, which incorporates symmetric priors into quantum machine learning models, leading to provable convergence and generalization bounds (<a href="https://www.nature.com/articles/s41534-024-00804-1" target="_blank" rel="noopener noreferrer">Schatzki et&nbsp;al. npj Quantum Information&nbsp;’24</a>, <a href="https://journals.aps.org/prxquantum/pdf/10.1103/PRXQuantum.5.020328" target="_blank" rel="noopener noreferrer">Nguyen et&nbsp;al. PRX Quantum&nbsp;’24</a>, <a href="https://arxiv.org/pdf/2210.07980" target="_blank" rel="noopener noreferrer">Ragone et&nbsp;al.&nbsp;’22</a>).</p>
+</article>
+<article>
+<h3>Testing and learning with limited resources</h3>
+<p>We have known techniques for learning quantum states and their properties. But what if we cannot perform highly complicated measurements and are restricted to nearer-term and possibly noisy operations? Some of my recent work has examined learning stabilizer states with limited quantum memory (<a href="https://arxiv.org/pdf/2607.02444" target="_blank" rel="noopener noreferrer">Arunachalam, Schatzki&nbsp;’26</a>, <a href="https://arxiv.org/pdf/2610.02031" target="_blank" rel="noopener noreferrer">Bittel et&nbsp;al.&nbsp;’26</a>), noisy measurements (<a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/acb7ce5aab6e134300a2361dd90a501f-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Arunachalam, Havlicek, Schatzki NeurIPS&nbsp;’23</a>), and distributed property estimation (<a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol327-stacs2025/LIPIcs.STACS.2025.11/LIPIcs.STACS.2025.11.pdf" target="_blank" rel="noopener noreferrer">Arunachalam, Schatzki STACS&nbsp;’25</a>).</p>
+</article>
 </section></main>
 <footer><button onclick="scrollTo(0,0)">Back to top</button></footer>
 <script src="app.js"></script></html>
